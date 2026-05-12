@@ -2,24 +2,23 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-//use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
+use App\Models\Post;
+use App\Models\User;
+use App\Models\Category;
 
 class Postseeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
-{
-    DB::table('posts')->insert([
-        'name' => Str::random(10),
-        'description' => Str::random(100),
-        'category_id' => 1,
-        'created_at' => date('Y-m-d H:i:s'),
-    ]);
-}
+    {
+        $user = User::inRandomOrder()->first();
+        $category = Category::inRandomOrder()->first();
+
+        Post::create([
+            'name' => fake()->name(),
+            'description' => fake()->text(),
+            'user_id' => $user->id,
+            'category_id' => $category->id,
+        ]);
+    }
 }
