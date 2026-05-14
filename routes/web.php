@@ -1,9 +1,12 @@
 <?php
 
+use App\Classes\Test;
+use App\Classes\TestFacade;
+use App\Container;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
-use Illuminate\Container\Container;
 use Illuminate\Support\Facades\Route;
+
 //use App\Http\Controllers\PhotoController;
 //use App\Http\Controllers\ContactController;
 //use App\Http\Controllers\AboutController;
@@ -30,8 +33,17 @@ use Illuminate\Support\Facades\Route;
     //Route::get('logout', [AuthController::class, 'logout']);
 
 //});//end middleware
-Route::get('/',function(){
-    $container=new Container();
+Route::get('/', function () {
+
+//dd($test);
+//return TestFacade::execute();
+dd(app('test')->execute());
 });
-Route::resource('posts',HomeController::class);
-Route::get('/logout',[ÁuthController::class],'logout');
+
+
+
+Route::middleware('auth')->group(function () {
+    Route::resource('posts', HomeController::class);
+
+    Route::get('/logout', [AuthController::class, 'logout']);
+});
