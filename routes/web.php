@@ -37,13 +37,12 @@ Route::get('/', function () {
 
 //dd($test);
 //return TestFacade::execute();
-dd(app('test')->execute());
+//dd(app('test')->execute());
+return view('welcome');
 });
 
-
-
-Route::middleware('auth')->group(function () {
+//Route::middleware('auth')->group(function () {
     Route::resource('posts', HomeController::class);
 
     Route::get('/logout', [AuthController::class, 'logout']);
-});
+

@@ -3,14 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Classes\Test;
+use App\Events\PostCreatedEvent;
 use App\Http\Requests\StorePostRequest;
 use App\Mail\PostCreated;
 use App\Mail\PostStored;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\User;
+use App\Notifications\PostCreatedNotification;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 use Symfony\Component\HttpFoundation\Request;
 
 class HomeController extends Controller
@@ -25,8 +29,13 @@ class HomeController extends Controller
     //$msg->to('myo@gmail.com')->subject('AP Index Function');
     //});
 
+//$user = User::where('email', 'myo@gmail.com')->first();
+//$user=User::find(1);<!--only oneuser
+//$user->notify(new PostCreatedNotification());-->
+//Notification::send( User::find(1),new PostCreatedNotification());///mahy user use
+    //echo"noti sent";exit();
         $data = Post::where('user_id', auth()->id())->orderBy('id', 'desc')->get();
-        $request->session()->flash('status','Task was successful');
+       // $request->session()->flash('status','Task was successful');
         return view('home', compact('data'));
     }
 
@@ -39,9 +48,9 @@ class HomeController extends Controller
     public function store(StorePostRequest $request)
     {
         $validated = $request->validated();
-        $validated['user_id'] = auth()->id();
-
-       $post=Post::create($validated + ['user_id'=>Auth::user()->id]);
+        //$validated['user_id'] = auth()->id();
+        $post=Post::create($validated + ['user_id'=>Auth::user()->id]);
+    event(new PostCreatedEvent($post));
 //Mail::to('myo@gmail.com')->send(new PostCreated());
         return redirect('/posts')->with('status',config('aprogrammer.message.created'));
     }
