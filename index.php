@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 // ==========================
 // BASIC ENV DETECTION
@@ -136,3 +137,7 @@ if (isset($_GET['q'])) {
 
 </body>
 </html>
+=======
+<?
+echo"hello world"?>
+>>>>>>> cd800581e98dc3478cfe64a764ef60ce2bae360b
